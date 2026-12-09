@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Replaced `eslint-plugin-import` with `eslint-plugin-import-x` (ESLint 10 support); removed `@eslint/compat`, `@eslint/eslintrc` and `@eslint/js`.
 - TypeScript build now uses `module: node20` and `target: es2023` (output remains CommonJS).
 - GitHub Actions upgraded (checkout v7, setup-node v7, action-gh-release v3).
+- README now recommends using at least version 0.15.0 because of the security fixes.
 
 ## [0.14.2] - 2026-06-16
 

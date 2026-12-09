@@ -12,7 +12,10 @@ At this moment, library is based on general version of aws4 signature:
 
 ### Beta stage
 Until we hit >=1.x.x, there could be possible breaking changes on minor changes.
-Use at least 0.8.0 version.
+
+> [!IMPORTANT]
+> Use at least version **0.15.0**. It resolves all known vulnerabilities in the dependency tree (including the critical `proxy-addr` advisory coming from Express), and older versions are no longer maintained.
+> Note that because of the `0.x` versioning, a range like `^0.14.0` will **not** pick up `0.15.0` automatically, so update the range explicitly.
 
 ## Requirements
 - Node.js >= 22 (tested on 22, 24 and 26)
@@ -21,7 +24,7 @@ Use at least 0.8.0 version.
 
 
 ```shell
-npm install aws4-express
+npm install aws4-express@^0.15.0
 ```
 
 ## 🚀 Quick Start: Secure Your API in 3 Steps
