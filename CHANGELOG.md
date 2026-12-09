@@ -2,6 +2,26 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.15.0] - 2026-12-09
+
+### Breaking Changes
+- **Node.js Support**: Dropped support for Node.js 20 (end-of-life since April 2026). The package now requires Node.js >= 22.
+
+### Added
+- **Node.js 26**: Added support for Node.js 26. CI now tests on Node.js 22, 24 and 26; releases are built on Node.js 26.
+
+### Security
+- Resolved all open Dependabot alerts (proxy-addr, body-parser, qs, cross-spawn, js-yaml, glob, brace-expansion, minimatch, @humanfs/node, serialize-javascript). `npm audit` reports 0 vulnerabilities.
+- Replaced stale `overrides` with current ones: `cross-spawn` (^7.1.0), `glob` (^14.0.6), `minimatch` (^11.0.12), `serialize-javascript` (^7.1.5).
+
+### Changed
+- Upgraded `express` to ^5.3.0.
+- Upgraded tooling: ESLint 10, TypeScript 6.0, Mocha 12, Sinon 22, eslint-plugin-jsdoc 65, @types/node 26 and other dev dependencies.
+- Replaced `eslint-plugin-import` with `eslint-plugin-import-x` (ESLint 10 support); removed `@eslint/compat`, `@eslint/eslintrc` and `@eslint/js`.
+- TypeScript build now uses `module: node20` and `target: es2023` (output remains CommonJS).
+- GitHub Actions upgraded (checkout v7, setup-node v7, action-gh-release v3).
+- README now recommends using at least version 0.15.0 because of the security fixes.
+
 ## [0.14.2] - 2026-06-16
 
 ### Fixed

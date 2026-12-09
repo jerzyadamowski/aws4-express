@@ -2,25 +2,9 @@ import globals from 'globals';
 import tsParser from '@typescript-eslint/parser';
 import jsdoc from 'eslint-plugin-jsdoc';
 import preferArrow from 'eslint-plugin-prefer-arrow';
-import _import from 'eslint-plugin-import';
+import importX from 'eslint-plugin-import-x';
 import typescriptEslint from '@typescript-eslint/eslint-plugin';
-
-import { fixupPluginRules } from '@eslint/compat';
-
-import js from '@eslint/js';
-
-import { FlatCompat } from '@eslint/eslintrc';
-import { fileURLToPath } from 'url';
-import path from 'path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-  recommendedConfig: js.configs.recommended,
-  allConfig: js.configs.all,
-});
+import prettierRecommended from 'eslint-plugin-prettier/recommended';
 
 export default [
   // Global ignores
@@ -47,7 +31,7 @@ export default [
     plugins: {
       jsdoc,
       'prefer-arrow': preferArrow,
-      import: fixupPluginRules(_import),
+      'import-x': importX,
       '@typescript-eslint': typescriptEslint,
     },
 
@@ -143,7 +127,7 @@ export default [
       'guard-for-in': 'error',
       'id-blacklist': 'off',
       'id-match': 'off',
-      'import/order': 'error',
+      'import-x/order': 'error',
       'jsdoc/check-alignment': 'error',
       'jsdoc/check-indentation': 'error',
       'jsdoc/newline-after-description': 'off',
@@ -225,5 +209,5 @@ export default [
     },
   },
   // Prettier config (musi być na końcu)
-  ...compat.extends('plugin:prettier/recommended'),
+  prettierRecommended,
 ];
