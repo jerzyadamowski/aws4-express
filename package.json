@@ -3,6 +3,16 @@
   "version": "0.14.1",
   "description": "Express middleware handlers for validation AWS Signature V4",
   "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "files": [
+    "dist/src",
+    "!dist/src/tests",
+    "!dist/src/examples",
+    "src",
+    "!src/tests",
+    "!src/examples",
+    "CHANGELOG.md"
+  ],
   "engines": {
     "node": ">=22"
   },
@@ -13,7 +23,6 @@
     "prepare": "npm run build",
     "lint": "npx eslint './src/**/*.ts'",
     "lint:fix": "npm run lint -- --fix",
-    "prepublishOnly": "npm run build && rimraf dist/tests dist/examples",
     "prettier": "prettier ./src/**/* -c -w",
     "test": "mocha"
   },

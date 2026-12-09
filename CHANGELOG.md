@@ -2,6 +2,13 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.15.1] - 2026-12-09
+
+### Fixed
+- **Package contents**: The published package now contains only what consumers need: compiled code, type declarations, source maps with their sources, README, LICENSE and CHANGELOG. Tests, examples, build scripts and tooling configs (ESLint, Prettier, tsconfig) are no longer shipped (50 → 20 files, 34.2 kB → 18.4 kB).
+- Added an explicit `types` entry in `package.json`.
+- Removed the `prepublishOnly` script, whose cleanup was undone by the `prepare` rebuild; the `files` whitelist now controls the package contents.
+
 ## [0.15.0] - 2026-12-09
 
 ### Breaking Changes
