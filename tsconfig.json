@@ -5,9 +5,9 @@
     // Project Options
     "declaration": true,
     "lib": ["ESNext"],
-    "module": "commonjs",
+    "module": "node20",
     "sourceMap": true,
-    "target": "es6",
+    "target": "es2023",
 
     // Strict Checks
     "alwaysStrict": true,
@@ -22,7 +22,6 @@
 
     // Module Resolution
     "esModuleInterop": true,
-    "moduleResolution": "node",
     "typeRoots": ["node_modules/@types"],
     "types": ["mocha", "node"],
 

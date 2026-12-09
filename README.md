@@ -15,7 +15,7 @@ Until we hit >=1.x.x, there could be possible breaking changes on minor changes.
 Use at least 0.8.0 version.
 
 ## Requirements
-- Node.js >= 20
+- Node.js >= 22 (tested on 22, 24 and 26)
 
 ## Install
 
