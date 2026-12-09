@@ -1,11 +1,9 @@
 import http from 'http';
+import { AddressInfo } from 'net';
 import express, { NextFunction, Request, Response } from 'express';
-import request from 'supertest';
 import { sign, Request as Aws4Request, Credentials as Aws4Credentials } from 'aws4';
 import { awsVerify, AwsVerifyOptions, rawBodyBufferFromStream, rawBodyFromStream, rawBodyFromVerify } from '../..';
 
-export const methods = ['get', 'post', 'put', 'delete'] as const;
-export type MethodTypes = (typeof methods)[number];
 export const parsers = ['json', 'urlencoded', 'raw', 'customString', 'customBuffer', 'none'] as const;
 export type ParserTypes = (typeof parsers)[number];
 
@@ -53,6 +51,26 @@ const expressApp = (optionsAwsVerify: AwsVerifyOptions, optionsExpress: ExpressA
   return app;
 };
 
+const sendRawRequest = (
+  app: express.Express,
+  method: string,
+  path: string,
+  headers: http.IncomingHttpHeaders,
+  body?: string | Buffer,
+): Promise<number> =>
+  new Promise((resolve, reject) => {
+    const server = app.listen(0, '127.0.0.1', () => {
+      const { port } = server.address() as AddressInfo;
+      const definedHeaders = Object.fromEntries(Object.entries(headers).filter(([, value]) => value !== undefined));
+      const req = http.request({ host: '127.0.0.1', port, method, path, headers: definedHeaders }, (res) => {
+        res.resume();
+        res.on('end', () => server.close(() => resolve(res.statusCode ?? 0)));
+      });
+      req.on('error', (error) => server.close(() => reject(error)));
+      req.end(body);
+    });
+  });
+
 export const sendSignedRequest = async (
   optionsAwsVerify: AwsVerifyOptions,
   optionsAwsSigned: Aws4Request,
@@ -73,21 +91,25 @@ export const sendSignedRequest = async (
     } as http.IncomingHttpHeaders,
   };
 
-  const method = optionsAwsSigned.method?.toLowerCase() ?? 'NOT IMPLEMENTED';
-  await request(
-    expressApp(optionsAwsVerify, {
-      parser: 'json',
-      path: optionsAwsSigned.path ?? '/',
-      testRouter: (req, res, _next) => {
-        res.send(req.query);
-      },
-      ...optionsExpress,
-    }),
-  )
-    [method as MethodTypes](optionsAwsSigned.path ?? '/')
-    .set(modifiedRequest.headers ?? {})
-    .send(optionsAwsSigned.body)
-    .expect(expectedHttpCode);
+  const app = expressApp(optionsAwsVerify, {
+    parser: 'json',
+    path: optionsAwsSigned.path ?? '/',
+    testRouter: (req, res, _next) => {
+      res.send(req.query);
+    },
+    ...optionsExpress,
+  });
+
+  const statusCode = await sendRawRequest(
+    app,
+    optionsAwsSigned.method ?? 'GET',
+    optionsAwsSigned.path ?? '/',
+    modifiedRequest.headers,
+    optionsAwsSigned.body,
+  );
+  if (statusCode !== expectedHttpCode) {
+    throw new Error(`expected ${expectedHttpCode}, got ${statusCode}`);
+  }
 
   return modifiedRequest.headers?.Authorization;
 };
